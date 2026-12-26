@@ -1,44 +1,51 @@
-# About Dataset
-## Context
+# Superstore Sales Analysis
 
-With growing demands and cut-throat competition in the market, Superstore Giant is seeking your knowledge in understanding what works best for them. They would like to understand which products, regions, categories, and customer segments they should target or avoid.
-You can even take this a step further and try and build a Regression model to predict Sales or Profit.
-Go crazy with the dataset, but also make sure to provide some business insights to improve.
+An analysis of four years of US retail sales (2014–2017) to see what drives profit, and where the store loses money.
 
-# Acknowledgements
+**Tools:** Python (pandas, NumPy, Matplotlib, Seaborn), Power BI
 
-I do not own this data. I merely found it from the Tableau website. All credits to the original authors/creators. For educational purposes only.
+**Data:** 9,994 order lines, 5,009 orders, $2.30M in sales, $286K in profit
 
-# Questions
-  1 •	What are the top selling products in the superstore?
-  
-  2 •	What is the sales trend over time (monthly, yearly)?
-  
-  3 •	Which category of products generates the highest revenue and profit?
-  
-  4 •	Which region generates the most sales?
-  
-  5 •	What is the impact of discounts and promotions on sales?
-  
-  6 •	What is the average profit margin for each product category?
-  
-  7 •	Which sub-category of products has the highest demand?
-  
-# Insights
-  The best sales are when the discount is 50% but this is non-profitability.
-  
-  But a discount of 10% to 20% is the best solution.
-# Notebook
+## Key findings
 
-  Link: https://www.kaggle.com/code/offwitt0/exploratory-data-analysis-for-superstore
-  
+**1. Discounts above 20% lose money.** They appear on 1,393 order lines, which lost $135K in total.
 
-![1](https://github.com/offwitt0/Analysing-Sales-In-Superstore/assets/81443480/14743296-cbdc-4c4a-a1d8-82b00e31f7e5)
+| Discount | Sales | Profit | Profit margin |
+|---|---:|---:|---:|
+| None | $1,088K | $321K | 29.5% |
+| Up to 20% | $847K | $101K | 11.9% |
+| Above 20% | $363K | -$135K | -37.3% |
 
-![2](https://github.com/offwitt0/Analysing-Sales-In-Superstore/assets/81443480/1954830a-5e33-4d35-b5eb-8644f94e7ffc)
+**2. Furniture sells well but earns very little.** Tables lost $17.7K and bookcases lost $3.5K.
 
-![3](https://github.com/offwitt0/Analysing-Sales-In-Superstore/assets/81443480/61f33a35-5d70-4cfa-9b1d-e0ea4e66d029)
+| Category | Sales | Profit | Profit margin |
+|---|---:|---:|---:|
+| Technology | $836K | $145K | 17.4% |
+| Furniture | $742K | $18K | 2.5% |
+| Office Supplies | $719K | $122K | 17.0% |
 
+**3. The West leads and the Central region lags.** The West has the highest sales ($725K) and a 14.9% margin. Central sells more than the South, but its margin is only 7.9%.
 
+**4. Sales are growing and seasonal.** Sales rose from $484K in 2014 to $733K in 2017. November, December and September are the strongest months.
 
-© offwitt0
+## Recommendations
+
+- Keep discounts at 20% or below, and review any product that only sells at a deeper discount.
+- Review pricing and discounts on tables and bookcases, which lose money overall.
+- Look into why the Central region earns less from its sales than the others.
+
+## Dashboard
+
+![Sales and profit over time](1.png)
+![Sales by region, category and product](2.png)
+![Sales by state and customer](3.png)
+
+## Files
+
+- `exploratory-data-analysis-for-superstore.ipynb`: the Python analysis, also on [Kaggle](https://www.kaggle.com/code/offwitt0/exploratory-data-analysis-for-superstore)
+- `Superstore.csv`: the dataset
+- `1.png`, `2.png`, `3.png`: Power BI dashboard pages
+
+## Data source
+
+Sample Superstore dataset from Tableau, used for educational purposes. All credit goes to its original authors.
